@@ -1,0 +1,51 @@
+[project]
+name = "eval-harness"
+version = "0.1.0"
+description = "Automated groundedness scoring, hallucination detection, and regression tracking for RAG and agent outputs"
+readme = "README.md"
+authors = [
+    { name = "Ashish Chhabra", email = "79788054+AshC2004@users.noreply.github.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.40"]
+anthropic = ["anthropic>=0.34"]
+
+[project.scripts]
+eval-harness = "eval_harness.cli:cli"
+
+[build-system]
+requires = ["uv_build>=0.9.26,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "black>=24.0",
+    "isort>=5.13",
+    "ruff>=0.6",
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+known_first_party = ["eval_harness"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=eval_harness --cov-report=term-missing"
