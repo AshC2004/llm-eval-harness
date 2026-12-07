@@ -183,7 +183,7 @@ data/bad.jsonl:3: field 'answer' must be a non-empty string
 ## Development
 
 ```bash
-uv run pytest                             # run the test suite (63 tests, no network calls)
+uv run pytest                             # run the test suite (72 tests, no network calls)
 uv run pytest --cov-report=term-missing   # with coverage detail
 uv run black src tests                    # format
 uv run isort src tests                    # sort imports

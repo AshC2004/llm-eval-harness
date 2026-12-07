@@ -34,8 +34,13 @@ def parse_judgment(raw_content: str) -> Judgment:
         raise ProviderConfigurationError(
             f"LLM response did not contain a JSON object: {raw_content!r}"
         )
-    payload = json.loads(match.group(0))
-    score = float(payload["score"])
+    try:
+        payload = json.loads(match.group(0))
+        score = float(payload["score"])
+    except (json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+        raise ProviderConfigurationError(
+            f"LLM response could not be parsed as a judgment: {exc}"
+        ) from exc
     if not 0.0 <= score <= 1.0:
         raise ProviderConfigurationError(
             f"LLM judge returned an out-of-range score: {score}"
