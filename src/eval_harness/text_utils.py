@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import re
 
-_SENTENCE_BOUNDARY = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9])")
-_TOKEN_PATTERN = re.compile(r"[a-z0-9]+")
+_SENTENCE_BOUNDARY = re.compile(r"(?<=[.!?。！？])\s+(?=[^\Ws])", re.UNICODE)
+_TOKEN_PATTERN = re.compile(r"\w+", re.UNICODE)
 
 _STOPWORDS = frozenset(
     {
@@ -71,8 +71,8 @@ def split_sentences(text: str) -> list[str]:
 
 
 def tokenize(text: str, drop_stopwords: bool = True) -> list[str]:
-    """Lowercase, alphanumeric-only tokenizer with optional stopword removal."""
-    tokens = _TOKEN_PATTERN.findall(text.lower())
+    """Casefolded Unicode word tokenizer with optional stopword removal."""
+    tokens = _TOKEN_PATTERN.findall(text.casefold())
     if not drop_stopwords:
         return tokens
     return [token for token in tokens if token not in _STOPWORDS]
