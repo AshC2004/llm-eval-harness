@@ -1,5 +1,7 @@
 # llm-eval-harness
 
+[![tests](https://github.com/AshC2004/llm-eval-harness/actions/workflows/tests.yml/badge.svg)](https://github.com/AshC2004/llm-eval-harness/actions/workflows/tests.yml)
+
 An automated evaluation pipeline for RAG and agent outputs: groundedness scoring, hallucination detection, and regression tracking across evaluation runs. Built to be a small, honest version of what tools like Ragas or Maxim AI do for LLM evaluation.
 
 Given a `(question, retrieved_context, answer)` triple, the harness scores whether the answer is actually supported by the context, flags individual sentences that are not attributable to any retrieved passage, and lets you diff two evaluation runs to catch regressions before they ship.
