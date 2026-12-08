@@ -1,0 +1,44 @@
+{
+  "pairs": 40,
+  "scorers": {
+    "serve_gate_token_overlap": {
+      "grounded_range": [
+        0.4444,
+        0.9167
+      ],
+      "hallucinated_range": [
+        0.0769,
+        0.3636
+      ],
+      "best_threshold": 0.4,
+      "best_accuracy": 1.0,
+      "overlap_gap": 0.0808
+    },
+    "tfidf_cosine": {
+      "grounded_range": [
+        0.203,
+        0.5852
+      ],
+      "hallucinated_range": [
+        0.0282,
+        0.1628
+      ],
+      "best_threshold": 0.2,
+      "best_accuracy": 1.0,
+      "overlap_gap": 0.0402
+    },
+    "ngram2_overlap": {
+      "grounded_range": [
+        0.0,
+        0.3846
+      ],
+      "hallucinated_range": [
+        0.0,
+        0.0833
+      ],
+      "best_threshold": 0.05,
+      "best_accuracy": 0.95,
+      "overlap_gap": -0.0833
+    }
+  }
+}

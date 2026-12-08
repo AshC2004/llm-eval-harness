@@ -1,0 +1,5 @@
+{
+  "description": "Separation study: fin-crm's serve-time gate vs eval-harness offline scorers on the same 40 labeled pairs (20 grounded, 20 hallucinated). Deterministic, no LLM judge.",
+  "regenerate": "python benchmarks/cross_scorer_study.py (requires llm-eval-harness on PYTHONPATH or installed)",
+  "source_pairs": "fin-crm/benchmarks/labeled_pairs.json"
+}
