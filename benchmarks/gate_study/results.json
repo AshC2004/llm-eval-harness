@@ -1,44 +1,62 @@
 {
-  "pairs": 40,
+  "pairs": 52,
   "scorers": {
     "serve_gate_token_overlap": {
+      "easy_best_threshold": 0.4,
+      "easy_best_accuracy": 1.0,
+      "hard_best_threshold": 0.05,
+      "hard_best_accuracy": 0.25,
+      "hard_halluc_max": 1.0,
+      "hard_grounded_min": 0.0,
       "grounded_range": [
-        0.4444,
+        0.0,
         0.9167
       ],
       "hallucinated_range": [
         0.0769,
-        0.3636
+        1.0
       ],
       "best_threshold": 0.4,
-      "best_accuracy": 1.0,
-      "overlap_gap": 0.0808
+      "best_accuracy": 0.7692,
+      "overlap_gap": -1.0
     },
     "tfidf_cosine": {
+      "easy_best_threshold": 0.2,
+      "easy_best_accuracy": 1.0,
+      "hard_best_threshold": 0.65,
+      "hard_best_accuracy": 0.5,
+      "hard_halluc_max": 0.6328,
+      "hard_grounded_min": 0.0,
       "grounded_range": [
-        0.203,
+        0.0,
         0.5852
       ],
       "hallucinated_range": [
         0.0282,
-        0.1628
+        0.6328
       ],
       "best_threshold": 0.2,
-      "best_accuracy": 1.0,
-      "overlap_gap": 0.0402
+      "best_accuracy": 0.7692,
+      "overlap_gap": -0.6328
     },
     "ngram2_overlap": {
+      "easy_best_threshold": 0.05,
+      "easy_best_accuracy": 0.95,
+      "hard_best_threshold": 0.55,
+      "hard_best_accuracy": 0.5,
+      "hard_halluc_max": 0.5455,
+      "hard_grounded_min": 0.0,
       "grounded_range": [
         0.0,
         0.3846
       ],
       "hallucinated_range": [
         0.0,
-        0.0833
+        0.5455
       ],
       "best_threshold": 0.05,
-      "best_accuracy": 0.95,
-      "overlap_gap": -0.0833
+      "best_accuracy": 0.7308,
+      "overlap_gap": -0.5455
     }
   }
 }

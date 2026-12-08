@@ -98,17 +98,27 @@ Every module stays small and single-purpose on principle: the largest file in th
 
 **LLM-judge scoring** (`scorers/llm_judge.py`): delegates to any `EvalProvider` implementation via a single `judge_groundedness(question, context, answer) -> Judgment` method. Automated tests always inject `FakeProvider`, which is deterministic and makes zero network calls. `OpenAIProvider` and `AnthropicProvider` are available for real use, reading `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` from the environment and raising a clear `ProviderConfigurationError` if the key or the optional SDK dependency is missing, rather than silently falling back to a stub.
 
-### Measured: separation study on real gate data
+### Measured: separation study, including the hard cases
 
-`benchmarks/cross_scorer_study.py` runs three scorers on the same 40 labeled (context, draft) pairs from [fin-crm](https://github.com/AshC2004/fin-crm)'s serve-time gate (20 grounded outreach drafts, 20 fabricated loans/rates/returns):
+`benchmarks/cross_scorer_study.py` runs three scorers on the 52 labeled (context, draft) pairs from [fin-crm](https://github.com/AshC2004/fin-crm)'s gate: 40 **easy** (grounded drafts vs foreign-vocabulary fabrications) and 12 **hard** (status-flip fabrications built from context tokens; grounded heavy paraphrases).
 
-| Scorer | Grounded score range | Hallucinated range | Best-threshold accuracy |
-|---|---|---|---|
-| Serve-gate token overlap | 0.44 – 0.92 | 0.08 – 0.36 | **100%** @ 0.40 |
-| TF-IDF cosine | 0.20 – 0.59 | 0.03 – 0.16 | **100%** @ 0.20 |
-| Bigram overlap | 0.00 – 0.38 | 0.00 – 0.08 | 95% @ 0.05 |
+Easy subset — best-threshold separation:
 
-Takeaways, stated honestly: on short outreach text the cheap token gate separates as well as TF-IDF (wider margin, in fact: 0.08 vs 0.04 gap between the distributions); bigram overlap collapses because grounded paraphrases share few exact bigrams. This is why fin-crm ships the cheap gate at serve time and keeps this harness for offline review. 40 pairs is smoke-scale, not a paper-grade benchmark — regenerate with the script, results in `benchmarks/gate_study/results.json`.
+| Scorer | Accuracy (easy) |
+|---|---|
+| Serve-gate token overlap | **100%** @ 0.40 |
+| TF-IDF cosine | **100%** @ 0.20 |
+| Bigram overlap | 95% @ 0.05 |
+
+Hard subset — where every lexical scorer breaks:
+
+| Scorer | Accuracy (hard) | Why |
+|---|---|---|
+| Serve-gate token overlap | 25% | status-flips score ~1.0, paraphrases ~0.0 — inverted |
+| TF-IDF cosine | 50% | same inversion, softer margins |
+| Bigram overlap | 50% | paraphrase shares no bigrams; flips share many |
+
+The honest conclusion: **no lexical scorer separates status-flip fabrications from grounded paraphrase** — the classes overlap because the signal is semantic (did a commitment change?), not lexical. Overall accuracies land at 77/77/73%. This is the measured case for the two-layer design: cheap lexical gate at serve time for the common foreign-vocabulary failure, sentence-level attribution + human review for the rest. `ground_truth`/NLI-style checking is the upgrade path; a bigger token count is not. Regenerate: script + `benchmarks/gate_study/results.json`. 52 pairs is smoke-scale, and the split — not a single number — is the claim.
 
 ## Installation
 

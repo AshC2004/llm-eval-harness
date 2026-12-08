@@ -79,13 +79,30 @@ def main() -> None:
     ]
     labels = {p["id"]: p["label"] == "grounded" for p in pairs}
 
+    difficulty = {p["id"]: p.get("difficulty", "easy") for p in pairs}
     results = {}
     for name, fn in scorers.items():
         scored = [(fn(c), labels[c.case_id]) for c in cases]
         g = [s for s, ok in scored if ok]
         h = [s for s, ok in scored if not ok]
         t, acc = best_threshold_accuracy(scored)
+        hard = [
+            (fn(c), labels[c.case_id]) for c in cases if difficulty[c.case_id] == "hard"
+        ]
+        hard_h = [s for s, ok in hard if not ok]
+        hard_g = [s for s, ok in hard if ok]
+        ht, hacc = best_threshold_accuracy(hard)
+        easy = [
+            (fn(c), labels[c.case_id]) for c in cases if difficulty[c.case_id] == "easy"
+        ]
+        et, eacc = best_threshold_accuracy(easy)
         results[name] = {
+            "easy_best_threshold": et,
+            "easy_best_accuracy": round(eacc, 4),
+            "hard_best_threshold": ht,
+            "hard_best_accuracy": round(hacc, 4),
+            "hard_halluc_max": round(max(hard_h), 4) if hard_h else None,
+            "hard_grounded_min": round(min(hard_g), 4) if hard_g else None,
             "grounded_range": [round(min(g), 4), round(max(g), 4)],
             "hallucinated_range": [round(min(h), 4), round(max(h), 4)],
             "best_threshold": t,
